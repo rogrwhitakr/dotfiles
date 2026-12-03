@@ -1,0 +1,12 @@
+
+# add
+
+# --- load dotfiles repo bashrc ---
+export DOTFILES="/mnt/c/Users/benno.osterholt/OneDrive - SEEFELDER GmbH/repos/dotfiles"
+for f in "$DOTFILES/.bashrc" "$DOTFILES/bashrc"; do
+    if [ -r "$f" ]; then
+        source <(tr -d '\r' < "$f")
+        break
+    fi
+done
+unset f

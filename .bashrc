@@ -1,3 +1,8 @@
+# make it work on:
+# - linux
+# - wsl
+DOTFILES="${DOTFILES:-$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")}"
+
 # .bashrc
 start="$(date +%s)"
 
@@ -21,34 +26,12 @@ export PATH
 after_init="$(date +%s)"
 # User specific aliases and functions
 
-# git
-if [ -f ~/northern-lights/apps/git/git-bashrc-shortcuts.bash ]; then
- .  ~/northern-lights/apps/git/git-bashrc-shortcuts.bash
-fi
-
-# programs
-if [ -f ~/northern-lights/conf/dotfiles/.bashrc.d/program.bash ]; then
-  .  ~/northern-lights/conf/dotfiles/.bashrc.d/program.bash
-
-fi
-# export
-if [ -f ~/northern-lights/conf/dotfiles/.bashrc.d/export.bash ]; then
-  .  ~/northern-lights/conf/dotfiles/.bashrc.d/export.bash
-fi
-
-# alias
-if [ -f ~/northern-lights/conf/dotfiles/.bashrc.d/function.bash ]; then
-  .  ~/northern-lights/conf/dotfiles/.bashrc.d/function.bash
-fi
-
-# alias
-if [ -f ~/northern-lights/conf/dotfiles/.bashrc.d/alias.bash ]; then
-  .  ~/northern-lights/conf/dotfiles/.bashrc.d/alias.bash
-fi
-
-# more alias
-if [ -f ~/northern-lights/conf/dotfiles/.bashrc.d/alias-flatpak.bash ]; then
-  .  ~/northern-lights/conf/dotfiles/.bashrc.d/alias-flatpak.bash
+# load all snippets from bashrc.d next to this file
+if [ -d "$DOTFILES/bashrc.d" ]; then
+    for f in "$DOTFILES"/bashrc.d/*.sh; do
+        [ -r "$f" ] && source <(tr -d '\r' < "$f")
+    done
+    unset f
 fi
 
 after_northern_lights="$(date +%s)"
@@ -67,3 +50,7 @@ echo "init load took "$((after_init - start))" seconds"
 echo "Northern-lights load took "$((after_northern_lights - start))" seconds"
 echo "completed load took "$((after_completed - start))" seconds"
 echo "start: "${start}", end: "${end}""
+
+working_directory="$(pwd)"
+echo "working_directory: "${working_directory}""
+echo "${DOTFILES}"
