@@ -1,5 +1,11 @@
 
-# add
+# --- path anchors ---
+export WIN_USER="benno.osterholt"
+export WIN_HOME="/mnt/c/Users/$WIN_USER"
+export WIN_ONEDRIVE="$WIN_HOME/OneDrive - SEEFELDER GmbH"
+export WIN_REPOS="$WIN_ONEDRIVE/repos"
+export DOTFILES="$WIN_REPOS/dotfiles"      
+export HOME_REPO_BASHRC="$DOTFILES"        
 
 # --- load dotfiles repo bashrc ---
 export DOTFILES="/mnt/c/Users/benno.osterholt/OneDrive - SEEFELDER GmbH/repos/dotfiles"
@@ -10,3 +16,6 @@ for f in "$DOTFILES/.bashrc" "$DOTFILES/bashrc"; do
     fi
 done
 unset f
+
+# -- goto --
+cd "${WIN_REPOS}"

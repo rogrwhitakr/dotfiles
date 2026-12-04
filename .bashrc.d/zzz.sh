@@ -1,2 +1,0 @@
-#print LINE
-echo "gayyyyyyy"

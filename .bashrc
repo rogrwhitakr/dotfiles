@@ -27,12 +27,13 @@ after_init="$(date +%s)"
 # User specific aliases and functions
 
 # load all snippets from bashrc.d next to this file
-if [ -d "$DOTFILES/bashrc.d" ]; then
-    for f in "$DOTFILES"/bashrc.d/*.sh; do
+if [ -d "$DOTFILES/.bashrc.d" ]; then
+    for f in "$DOTFILES"/.bashrc.d/*.sh; do
         [ -r "$f" ] && source <(tr -d '\r' < "$f")
     done
     unset f
 fi
+
 
 after_northern_lights="$(date +%s)"
 

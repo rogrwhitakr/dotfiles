@@ -25,14 +25,32 @@ todo() {
 	fi
 }
 
-# get entries of ssh config
 remotes() {
-	if [[ ! -r ~/.ssh/config ]]; then
-		printf "no ssh-config-file found! Exiting"
-		break
-	else
-		awk '/Host / { print $2 }' ~/.ssh/config | nl -w 2
-	fi
+    local target="${1:-$HOME/.ssh/config}"
+    local cfg=""
+
+    if [[ -f "$target" ]]; then
+        cfg="$target"
+    elif [[ -d "$target" ]]; then
+        if   [[ -f "$target/.ssh/config" ]]; then cfg="$target/.ssh/config"
+        elif [[ -f "$target/config"      ]]; then cfg="$target/config"
+        fi
+    fi
+
+    if [[ -z "$cfg" || ! -r "$cfg" ]]; then
+        printf 'no readable ssh config found for: %s\n' "$target" >&2
+        return 1
+    fi
+
+    printf 'using: %s\n' "$cfg"
+
+    # strip CR (Windows files), keep Host lines, one alias per row, skip wildcard patterns
+    tr -d '\r' < "$cfg" \
+      | awk 'tolower($1) == "host" {
+                for (i = 2; i <= NF; i++)
+                    if ($i !~ /[*?!]/) print $i
+            }' \
+      | nl -w 2
 }
 
 # colorise man pages
