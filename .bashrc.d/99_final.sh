@@ -1,3 +1,2 @@
-print LINE
-echo "gayyyyyyy"
+echo "loaded all modules"
 print LINE
